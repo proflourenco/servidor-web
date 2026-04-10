@@ -1,0 +1,26 @@
+services:
+  backend:
+    # Usa imagem oficial do nginx para servir HTML
+    image: nginx:alpine
+    # Monta o diretório do backend no container
+    volumes:
+    - ./backend:/usr/share/nginx/html
+    # Nome da rede interna
+    networks:
+    - webnet
+  proxy:
+    # Container do NGINX que atuará como proxy reverso
+    image: nginx:alpine
+    # Porta exposta para acesso externo
+    ports:
+    - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+    - backend
+    networks:
+    - webnet
+networks:
+  webnet:
+    # Rede interna entre containers
+    driver: bridge    
